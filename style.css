@@ -1,0 +1,162 @@
+/* الخطوط مستضافة محليًا - أول رسم للصفحة لا يعتمد على الشبكة */
+@font-face {
+  font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url('assets/fonts/cairo-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url('assets/fonts/cairo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('assets/fonts/amiri-400-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('assets/fonts/amiri-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/amiri-700-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/amiri-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-ui: "Cairo", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+  --font-quran: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", "Times New Roman", serif;
+  --green: #315c47; --green-deep: #234534; --green-soft: #e8efe7;
+  --gold: #b49a5c; --cream: #f6f5ee; --paper: #fffefa;
+  --ink: #263d31; --muted: #778277; --line: #e8e6dc;
+  --shadow: 0 12px 35px rgba(37, 65, 48, .08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font-family: var(--font-ui); line-height: 1.8;
+}
+button { font: inherit; cursor: pointer; }
+.topbar {
+  max-width: 1040px; margin: auto; padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display:flex; gap:12px; align-items:center; color:var(--green); text-decoration:none; }
+.brand-mark {
+  width:46px; height:46px; display:grid; place-items:center; border-radius:15px;
+  color:#f8f3df; background:var(--green); font:700 30px var(--font-quran);
+  border:2px solid var(--gold);
+}
+.brand strong { display:block; font-size:23px; line-height:1.25; }
+.brand small { display:block; color:var(--muted); font-size:11px; }
+.icon-btn {
+  width:42px; height:42px; border:1px solid var(--line); border-radius:50%;
+  background:var(--paper); color:var(--green); font-size:21px;
+}
+.container { width:min(900px, calc(100% - 32px)); margin:10px auto 55px; }
+.hero {
+  position:relative; overflow:hidden; text-align:center; color:#fff;
+  background:linear-gradient(135deg, #315c47, #234534); border-radius:28px;
+  padding:44px 20px 28px; box-shadow:var(--shadow);
+}
+.hero-pattern { position:absolute; left:20px; top:-28px; color:rgba(255,255,255,.07); font-size:170px; }
+.eyebrow { margin:0 0 5px; color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.3px; }
+.hero h1 { position:relative; margin:8px 0; font:700 clamp(28px,5vw,42px) var(--font-quran); color:#f4e8c6; }
+.hero-subtitle { margin:0; color:#e2e9df; font-size:14px; }
+.hero-stats { display:flex; justify-content:center; gap:12px; margin-top:27px; }
+.hero-stats div { min-width:135px; padding:9px 15px; border:1px solid rgba(255,255,255,.18); border-radius:14px; background:rgba(255,255,255,.07); }
+.hero-stats span,.hero-stats small { display:block; }
+.hero-stats span { color:#f3e4b8; font-weight:700; font-size:13px; }
+.hero-stats small { color:#d5e0d5; font-size:11px; }
+.section-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:34px 2px 14px; }
+.section-heading h2 { margin:0; color:var(--green); font-size:23px; }
+.date-label { color:var(--muted); font-size:12px; }
+.tabs { display:flex; gap:9px; padding:5px; background:#e9eae1; border-radius:15px; margin-bottom:15px; }
+.tab { flex:1; border:0; border-radius:11px; padding:11px 8px; background:transparent; color:#667367; font-weight:700; font-size:14px; }
+.tab.active { background:var(--green); color:#fff; box-shadow:0 5px 14px rgba(49,92,71,.18); }
+.azkar-list { display:grid; gap:13px; }
+.zikr-card { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:19px; box-shadow:0 5px 20px rgba(37,65,48,.035); }
+.zikr-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:13px; }
+.zikr-number { color:var(--gold); font-size:12px; font-weight:800; }
+.repeat { color:var(--green); background:var(--green-soft); padding:4px 10px; border-radius:20px; font-size:11px; }
+.zikr-text { margin:0 0 16px; color:#304c3b; font:700 23px/2 var(--font-quran); text-align:center; }
+.zikr-bottom { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:13px; }
+.count-label { color:var(--muted); font-size:12px; }
+.count-btn,.primary-btn { border:0; border-radius:11px; background:var(--green); color:#fff; padding:9px 19px; font-weight:700; }
+.count-btn:disabled { background:#dce5dc; color:#58705e; cursor:default; }
+.completion-card {
+  display:grid; grid-template-columns:1fr auto; gap:12px 20px; align-items:center;
+  margin-top:22px; padding:21px; border:1px solid #e5e0ce; border-radius:20px;
+  background:linear-gradient(110deg,#fffefa,#f1f1e7);
+}
+.completion-card h2 { margin:0; color:var(--green); font-size:20px; }
+.completion-card p:not(.eyebrow) { margin:2px 0 0; color:var(--muted); font-size:12px; }
+.progress-ring { width:66px; height:66px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--gold) 0deg, #e8e5d9 0deg); position:relative; }
+.progress-ring:before { content:""; position:absolute; inset:6px; border-radius:50%; background:#fffefa; }
+.progress-ring span { position:relative; color:var(--green); font-size:12px; font-weight:800; }
+.primary-btn { grid-column:1/-1; padding:11px; }
+.tasbeeh-card { text-align:center; background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:25px 15px; box-shadow:var(--shadow); }
+.tasbeeh-phrase { margin:0; color:var(--green); font:700 22px var(--font-quran); }
+.counter { margin:4px 0 10px; color:var(--green-deep); font-size:44px; font-weight:800; font-variant-numeric:tabular-nums; }
+.tasbeeh-button { width:112px; height:112px; border-radius:50%; border:5px solid #d5c18b; background:var(--green); color:#fff; font-size:22px; font-weight:800; box-shadow:0 8px 0 #214331; }
+.tasbeeh-button:active { transform:translateY(4px); box-shadow:0 4px 0 #214331; }
+.text-btn {
+  -webkit-appearance:none; appearance:none; display:block; width:max-content; max-width:100%;
+  margin:20px auto 2px; padding:7px 14px; border:0; border-radius:10px; background:transparent;
+  color:#987d43; font:inherit; font-size:12px; line-height:1.6; text-align:center;
+  text-decoration:none; white-space:nowrap; cursor:pointer;
+}
+.text-btn:hover { background:rgba(180,154,92,.14); }
+.text-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.phrase-row { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:15px; }
+.phrase-chip { border:1px solid var(--line); background:#fff; color:var(--green); border-radius:20px; padding:6px 12px; font-size:11px; }
+.phrase-chip.selected { border-color:var(--gold); background:#f5f0df; }
+.note { display:flex; align-items:center; justify-content:center; gap:9px; margin:25px 0; color:var(--muted); font-size:12px; }
+.note span { color:var(--gold); }
+footer { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding:20px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+footer strong { color:var(--green); font-size:15px; }
+body.dark { --cream:#14251e; --paper:#1d3328; --ink:#e9eee7; --muted:#b3c0b2; --line:#345042; --green-soft:#294638; }
+body.dark .section-heading h2, body.dark .zikr-text, body.dark .tasbeeh-phrase, body.dark .counter { color:#e8e4d3; }
+body.dark .tabs { background:#203a2d; }
+body.dark .tab { color:#c4d0c4; }
+body.dark .tab.active { background:#b49a5c; color:#1b3024; }
+body.dark .zikr-card, body.dark .tasbeeh-card { background:#1d3328; }
+body.dark .repeat { color:#e4d5a9; }
+body.dark .completion-card { background:#1d3328; border-color:#45604c; }
+body.dark .progress-ring:before { background:#1d3328; }
+body.dark .progress-ring span { color:#e4d5a9; }
+body.dark .phrase-chip { background:#294638; color:#f0e7cb; }
+body.dark .phrase-chip.selected { background:#4b4a35; }
+body.dark .count-btn:disabled { background:#3a5545; color:#d5e2d4; }
+body.dark .text-btn { color:#e4d5a9; }
+body.dark .text-btn:hover { background:rgba(180,154,92,.18); }
+body.dark .toast { background:#e8e4d3; color:#1b3024; }
+@media (max-width:560px) {
+  .container { width:min(100% - 22px, 900px); }
+  .hero { border-radius:22px; padding:35px 13px 23px; }
+  .hero-stats { gap:7px; }
+  .hero-stats div { min-width:0; flex:1; padding:8px 5px; }
+  .section-heading { margin-top:27px; }
+  .section-heading h2 { font-size:20px; }
+  .zikr-card { padding:16px 13px; }
+  .zikr-text { font-size:21px; }
+}
+
+/* رسالة داخل الصفحة بدل alert */
+.toast {
+  position:fixed; inset-inline:0; bottom:24px; z-index:60; width:max-content; max-width:calc(100% - 32px);
+  margin-inline:auto; padding:12px 18px; border-radius:14px; background:var(--green-deep); color:#f6f5ee;
+  font-size:13px; font-weight:700; text-align:center; line-height:1.7;
+  box-shadow:0 16px 34px rgba(20,40,30,.28);
+  opacity:0; transform:translateY(14px); pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease;
+}
+.toast.show { opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion: reduce) { .toast { transition:none; } }

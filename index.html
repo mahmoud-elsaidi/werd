@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315c47">
+  <meta name="description" content="وِرد - رفيقك اليومي لأذكار الصباح والمساء والسبحة الإلكترونية.">
+  <title>وِرد | رفيقك اليومي للذكر</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="وِرد">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="وِرد - الرئيسية">
+      <span class="brand-mark">و</span>
+      <span><strong>وِرد</strong><small>رفيقك اليومي للذكر</small></span>
+    </a>
+    <button class="icon-btn" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-pattern" aria-hidden="true">۞</div>
+      <p class="eyebrow">بسم الله الرحمن الرحيم</p>
+      <h1>وَاذْكُر رَّبَّكَ كَثِيرًا</h1>
+      <p class="hero-subtitle">لحظات من الذكر… وطمأنينة للقلب</p>
+      <div class="hero-stats">
+        <div><span id="morningStatus">لم يكتمل بعد</span><small>ورد الصباح</small></div>
+        <div><span id="eveningStatus">لم يكتمل بعد</span><small>ورد المساء</small></div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">ابدأ وردك</p><h2>الأذكار اليومية</h2></div>
+      <span class="date-label" id="todayLabel"></span>
+    </section>
+
+    <nav class="tabs" aria-label="اختيار الورد">
+      <button class="tab active" data-period="morning">☀️ أذكار الصباح</button>
+      <button class="tab" data-period="evening">🌙 أذكار المساء</button>
+    </nav>
+
+    <section id="azkarList" class="azkar-list" aria-live="polite"></section>
+
+    <section class="completion-card">
+      <div>
+        <p class="eyebrow">خطوة بخطوة</p>
+        <h2>إنجاز وردك</h2>
+        <p id="completionText">ابدأ بالأذكار، وسجّل إنجازك عند الانتهاء.</p>
+      </div>
+      <div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div>
+      <button class="primary-btn" id="completeBtn">إتمام ورد اليوم</button>
+    </section>
+
+    <section class="section-heading tasbeeh-heading">
+      <div><p class="eyebrow">اذكر الله</p><h2>السبحة الإلكترونية</h2></div>
+    </section>
+    <section class="tasbeeh-card">
+      <p class="tasbeeh-phrase" id="tasbeehPhrase">سبحان الله</p>
+      <div class="counter" id="tasbeehCount">0</div>
+      <button class="tasbeeh-button" id="tasbeehButton" aria-label="زيادة عداد التسبيح">سبّح</button>
+      <button class="text-btn" id="resetTasbeeh">إعادة العداد</button>
+      <div class="phrase-row">
+        <button class="phrase-chip selected" data-phrase="سبحان الله">سبحان الله</button>
+        <button class="phrase-chip" data-phrase="الحمد لله">الحمد لله</button>
+        <button class="phrase-chip" data-phrase="الله أكبر">الله أكبر</button>
+        <button class="phrase-chip" data-phrase="أستغفر الله">أستغفر الله</button>
+      </div>
+    </section>
+
+    <section class="note">
+      <span>✦</span>
+      <p>تذكير لطيف: القليل الدائم خير من الكثير المنقطع.</p>
+    </section>
+  </main>
+
+  <footer><strong>وِرد</strong><span>اللهم أعنّا على ذكرك وشكرك وحسن عبادتك</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
