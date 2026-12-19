@@ -1,5 +1,5 @@
 /* وِرد - service worker: الصفحة والأصول تعمل بدون إنترنت */
-const CACHE_NAME = "werd-shell-v6";
+const CACHE_NAME = "werd-shell-v7";
 
 const SHELL = [
   "./",
@@ -35,11 +35,6 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
     await self.clients.claim();
-    // أي صفحة مفتوحة تُحدَّث مرة واحدة حتى تظهر النسخة الجديدة
-    const pages = await self.clients.matchAll({ type: "window" });
-    for (const page of pages) {
-      try { await page.navigate(page.url); } catch (err) {}
-    }
   })());
 });
 
