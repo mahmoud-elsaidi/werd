@@ -119,6 +119,42 @@ function showToast(message) {
   toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
 }
 
+/* ---- مساعدات تخزين صغيرة ---- */
+function readJSON(key, fallback) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) || "null");
+    return raw && typeof raw === "object" ? raw : fallback;
+  } catch (err) { return fallback; }
+}
+function writeJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) {}
+}
+
+/* ---- جلسة القراءة: تبدأ من أول لمسة في الورد، وتُقطع بعد ٣٠ دقيقة سكون ---- */
+const SESSION_KEY = "werd-session-";
+const RESUME_KEY = "werd-resume-";
+const RESUME_OFF_KEY = "werd-resume-off-";
+const SESSION_GAP_MS = 30 * 60 * 1000;
+
+let sessions = {};
+let resume = {};
+let resumeOff = {};
+
+function loadDayState() {
+  sessions = readJSON(SESSION_KEY + dateKey, {});
+  resume = readJSON(RESUME_KEY + dateKey, {});
+  resumeOff = readJSON(RESUME_OFF_KEY + dateKey, {});
+}
+
+function touchSession(p) {
+  const now = Date.now();
+  const s = sessions[p] || {};
+  if (!s.start || !s.last || now - s.last > SESSION_GAP_MS) s.start = now;
+  s.last = now;
+  sessions[p] = s;
+  writeJSON(SESSION_KEY + dateKey, sessions);
+}
+
 let dateKey = localDateKey();
 let period = "morning";
 let counts = loadCounts();
@@ -126,6 +162,7 @@ let tasbeeh = Number(localStorage.getItem("werd-tasbeeh") || 0);
 let phrase = "سبحان الله";
 let progress = loadProgress();
 const cardRefs = new Map();
+loadDayState();
 
 /* ---- إذا تغيّر اليوم والصفحة مفتوحة، يبدأ ورد جديد ---- */
 function checkRollover() {
@@ -134,6 +171,7 @@ function checkRollover() {
   dateKey = today;
   counts = {};
   saveCounts();
+  loadDayState();
   progress = loadProgress();
   saveProgress();
   updateTodayLabel();
@@ -200,12 +238,87 @@ function buildCard(zikr, index) {
   text.className = "zikr-text";
   appendZikrText(text, zikr.text);
 
+  /* لوحة العدّ: المتبقي هو الرقم الكبير، واللوحة كلها مقصد للّمس */
+  const counter = document.createElement("div");
+  counter.className = "zikr-counter";
+
+  const tap = document.createElement("button");
+  tap.type = "button";
+  tap.className = "counter-tap";
+  const remaining = document.createElement("span");
+  remaining.className = "counter-remaining";
+  const totalLabel = document.createElement("span");
+  totalLabel.className = "counter-total";
+  totalLabel.textContent = "إجمالي التكرارات " + zikr.count;
+  const fill = document.createElement("span");
+  fill.className = "counter-fill";
+  fill.append(document.createElement("i"));
+  tap.append(remaining, totalLabel, fill);
+
+  const resetMini = document.createElement("button");
+  resetMini.type = "button";
+  resetMini.className = "counter-reset-mini";
+  resetMini.textContent = "إعادة";
+  resetMini.setAttribute("aria-label", "إعادة عدّاد هذا الذكر");
+
+  const donePanel = document.createElement("div");
+  donePanel.className = "counter-done";
+  const doneNumber = document.createElement("span");
+  doneNumber.className = "counter-remaining done-number";
+  doneNumber.textContent = "000";
+  const doneRow = document.createElement("span");
+  doneRow.className = "done-row";
+  const badge = document.createElement("span");
+  badge.className = "done-badge";
+  badge.setAttribute("aria-hidden", "true");
+  badge.textContent = "✓";
+  const doneText = document.createElement("span");
+  doneText.className = "done-text";
+  doneText.textContent = "مكتمل";
+  const resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "counter-reset";
+  resetBtn.textContent = "إعادة";
+  doneRow.append(badge, doneText, resetBtn);
+  donePanel.append(doneNumber, doneRow);
+
+  counter.append(tap, resetMini, donePanel);
+
+  function addOne() {
+    if (checkRollover()) return;
+    const key = period + "-" + zikr.id;
+    const current = counts[key] || 0;
+    if (current >= zikr.count) return;
+    counts[key] = current + 1;
+    saveCounts();
+    touchSession(period);
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
+    refreshCard(card, zikr);
+    pulse(tap);
+    noteResume(zikr);
+    updateCompletion();
+  }
+
+  function resetCount(event) {
+    if (event) event.stopPropagation();
+    if (checkRollover()) return;
+    delete counts[period + "-" + zikr.id];
+    saveCounts();
+    refreshCard(card, zikr);
+    noteResume(zikr);
+    updateCompletion();
+  }
+
+  tap.addEventListener("click", addOne);
+  resetMini.addEventListener("click", resetCount);
+  resetBtn.addEventListener("click", resetCount);
+
   const source = document.createElement("p");
   source.className = "zikr-source";
   source.textContent = "المصدر: " + zikr.source;
 
-  if (titleEl) card.append(top, titleEl, text, source);
-  else card.append(top, text, source);
+  if (titleEl) card.append(top, titleEl, text, counter, source);
+  else card.append(top, text, counter, source);
 
   if (zikr.virtue) {
     const virtue = document.createElement("p");
@@ -214,41 +327,134 @@ function buildCard(zikr, index) {
     card.append(virtue);
   }
 
-  const bottom = document.createElement("div");
-  bottom.className = "zikr-bottom";
-  const label = document.createElement("span");
-  label.className = "count-label";
-  const btn = document.createElement("button");
-  btn.className = "count-btn";
-  btn.type = "button";
-  btn.addEventListener("click", function () {
-    if (checkRollover()) return;
-    const key = period + "-" + zikr.id;
-    const current = counts[key] || 0;
-    if (current >= zikr.count) return;
-    counts[key] = current + 1;
-    saveCounts();
-    refreshCard(card, zikr);
-    updateCompletion();
-  });
-  bottom.append(label, btn);
-  card.append(bottom);
-
   refreshCard(card, zikr);
   return card;
 }
 
+/* ---- نبضة قصيرة عند كل لمسة ---- */
+function pulse(el) {
+  el.classList.remove("is-tap");
+  void el.offsetWidth;
+  el.classList.add("is-tap");
+  clearTimeout(el._tapTimer);
+  el._tapTimer = setTimeout(function () { el.classList.remove("is-tap"); }, 240);
+}
+
 function refreshCard(card, zikr) {
   const current = countFor(zikr);
-  const label = card.querySelector(".count-label");
-  const btn = card.querySelector(".count-btn");
-  if (label) label.textContent = "تم " + current + " من " + zikr.count;
-  if (btn) {
-    const done = current >= zikr.count;
-    btn.textContent = done ? "اكتمل ✓" : "تسبيح +";
-    btn.disabled = done;
+  const done = current >= zikr.count;
+  const left = Math.max(0, zikr.count - current);
+  const tap = card.querySelector(".counter-tap");
+  const remaining = card.querySelector(".counter-remaining");
+  const bar = card.querySelector(".counter-fill i");
+  const resetMini = card.querySelector(".counter-reset-mini");
+  const donePanel = card.querySelector(".counter-done");
+
+  if (remaining) remaining.textContent = String(left).padStart(3, "0");
+  if (bar) bar.style.width = (zikr.count ? Math.round(current / zikr.count * 100) : 0) + "%";
+  if (tap) {
+    tap.hidden = done;
+    tap.setAttribute("aria-label", done
+      ? "اكتمل هذا الذكر"
+      : "عدّ التكرار، المتبقي " + left + " من " + zikr.count);
   }
-  card.classList.toggle("is-done", current >= zikr.count);
+  if (resetMini) resetMini.hidden = done || current === 0;
+  if (donePanel) donePanel.hidden = !done;
+  card.classList.toggle("is-done", done);
+}
+
+/* ---- تذكّر آخر ذكر ناقص في كل ورد، ليبدأ من عنده ---- */
+function noteResume(zikr) {
+  const items = adhkar[period];
+  let target = null;
+  if (countFor(zikr) < zikr.count) {
+    target = zikr.id;
+  } else {
+    const from = items.indexOf(zikr);
+    for (let i = from + 1; i < items.length; i++) {
+      if (countFor(items[i]) < items[i].count) { target = items[i].id; break; }
+    }
+  }
+  if (target) resume[period] = target;
+  else delete resume[period];
+  writeJSON(RESUME_KEY + dateKey, resume);
+  updateResumeBar();
+}
+
+function updateResumeBar() {
+  const bar = document.getElementById("resumeBar");
+  if (!bar) return;
+  const items = adhkar[period];
+  const id = resume[period];
+  const index = id === undefined ? -1 : items.findIndex(function (z) { return z.id === id; });
+  const zikr = index > 0 ? items[index] : null;
+  if (!zikr || resumeOff[period] || countFor(zikr) >= zikr.count) {
+    bar.hidden = true;
+    return;
+  }
+  document.getElementById("resumeText").textContent = "كنت واقف عند الذكر " + (index + 1) + " من " + items.length;
+  bar.hidden = false;
+}
+
+/* ---- ملخص آخر الورد ---- */
+function formatDuration(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  const pad = function (n) { return String(n).padStart(2, "0"); };
+  return hours ? hours + ":" + pad(minutes) + ":" + pad(seconds) : minutes + ":" + pad(seconds);
+}
+
+function sessionEnd(s) {
+  if (!s || !s.start) return 0;
+  return Date.now() - s.last > SESSION_GAP_MS ? s.last : Date.now();
+}
+
+function updateSummaryDuration() {
+  const el = document.getElementById("summaryDuration");
+  if (!el) return;
+  const s = sessions[period];
+  el.textContent = s && s.start ? formatDuration(sessionEnd(s) - s.start) : "0:00";
+}
+
+function updateSummary() {
+  const items = adhkar[period];
+  let done = 0;
+  items.forEach(function (z) { if (countFor(z) >= z.count) done++; });
+  const confirmed = !!progress[period];
+  const title = document.getElementById("summaryTitle");
+  const doneEl = document.getElementById("summaryDone");
+  const btn = document.getElementById("summaryConfirm");
+  const note = document.getElementById("summaryNote");
+  const block = document.getElementById("wardSummary");
+  if (title) title.textContent = "ملخص أذكار " + (period === "morning" ? "الصباح" : "المساء");
+  if (doneEl) doneEl.textContent = done + " من " + items.length;
+  updateSummaryDuration();
+  if (btn) {
+    btn.disabled = confirmed;
+    btn.textContent = confirmed ? "تم تأكيد ورد اليوم ✓" : "تأكيد القراءة";
+  }
+  if (note) {
+    note.textContent = confirmed
+      ? "تقبّل الله منك 🌿"
+      : (done === items.length ? "أتممت الورد — أكّده ليُسجَّل لليوم." : "فاضل " + (items.length - done) + " ذكر على الإتمام.");
+  }
+  if (block) block.classList.toggle("is-confirmed", confirmed);
+}
+
+function confirmWard() {
+  const items = adhkar[period];
+  const allDone = items.every(function (z) { return countFor(z) >= z.count; });
+  if (!allDone) {
+    showToast("لسه فيه أذكار لم تكتمل. خذ وقتك وأكملها براحتك.");
+    return;
+  }
+  if (progress[period]) return;
+  progress[period] = true;
+  saveProgress();
+  updateSummary();
+  showToast("تقبّل الله منك 🌿");
 }
 
 function renderAzkar() {
@@ -263,6 +469,7 @@ function renderAzkar() {
   });
   list.replaceChildren(frag);
   updateCompletion();
+  updateResumeBar();
 }
 
 function updateCompletion() {
@@ -276,6 +483,7 @@ function updateCompletion() {
   document.getElementById("completionText").textContent = percent === 100
     ? "أحسنت، أتممت أذكار " + (period === "morning" ? "الصباح" : "المساء") + "."
     : "أنجزت " + percent + "% من أذكار " + (period === "morning" ? "الصباح" : "المساء") + " (" + done + " من " + total + ").";
+  updateSummary();
 }
 
 document.querySelectorAll(".tab").forEach(function (tab) {
@@ -287,16 +495,23 @@ document.querySelectorAll(".tab").forEach(function (tab) {
   });
 });
 
-document.getElementById("completeBtn").addEventListener("click", function () {
-  const complete = adhkar[period].every(function (z) { return (counts[period + "-" + z.id] || 0) >= z.count; });
-  if (!complete) {
-    showToast("لسه فيه أذكار لم تكتمل. خذ وقتك وأكملها براحتك.");
-    return;
-  }
-  progress[period] = true;
-  saveProgress();
-  showToast("تقبّل الله منك 🌿");
+document.getElementById("completeBtn").addEventListener("click", confirmWard);
+document.getElementById("summaryConfirm").addEventListener("click", confirmWard);
+
+document.getElementById("resumeGo").addEventListener("click", function () {
+  const card = cardRefs.get(resume[period]);
+  if (!card) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  card.classList.add("is-flash");
+  setTimeout(function () { card.classList.remove("is-flash"); }, 1400);
 });
+document.getElementById("resumeClose").addEventListener("click", function () {
+  resumeOff[period] = true;
+  writeJSON(RESUME_OFF_KEY + dateKey, resumeOff);
+  updateResumeBar();
+});
+setInterval(updateSummaryDuration, 1000);
 
 document.getElementById("tasbeehButton").addEventListener("click", function () {
   tasbeeh++;

@@ -50,7 +50,24 @@
       يُستحسن عرض النصوص والأعداد على أهل العلم قبل النشر الواسع.
     </p>
 
+    <div class="resume-bar" id="resumeBar" hidden>
+      <span class="resume-text" id="resumeText"></span>
+      <button class="resume-go" id="resumeGo" type="button">متابعة</button>
+      <button class="resume-close" id="resumeClose" type="button" aria-label="إغلاق شريط المتابعة">✕</button>
+    </div>
+
     <section id="azkarList" class="azkar-list" aria-live="polite"></section>
+
+    <section class="ward-summary" id="wardSummary">
+      <p class="eyebrow">نهاية الورد</p>
+      <h2 id="summaryTitle">ملخص أذكار الصباح</h2>
+      <div class="summary-stats">
+        <div class="summary-stat"><strong id="summaryDuration">0:00</strong><small>مدة القراءة</small></div>
+        <div class="summary-stat"><strong id="summaryDone">0 من 0</strong><small>أذكار مكتملة</small></div>
+      </div>
+      <button class="primary-btn" id="summaryConfirm" type="button">تأكيد القراءة</button>
+      <p class="summary-note" id="summaryNote"></p>
+    </section>
 
     <section class="completion-card">
       <div>

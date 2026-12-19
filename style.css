@@ -192,3 +192,122 @@ body.dark .zikr-note { color: #d9c48c; }
 body.dark .zikr-virtue { color: #9dab9b; }
 body.dark .source-note strong { color: #e4d5a9; }
 body.dark .zikr-card.is-done { border-color: #4a6353; }
+
+/* ============================================================
+   لوحة العدّ: العداد هو البطل + حالة الاكتمال + ملخص الورد + شريط المتابعة
+   ============================================================ */
+[hidden] { display: none !important; }
+
+.zikr-counter {
+  position: relative; margin: 2px 0 14px; border-radius: 16px; overflow: hidden;
+  background: var(--green-soft); border: 1px solid #dfe7dc;
+  transition: background .2s ease, border-color .2s ease;
+}
+.counter-tap {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; width: 100%; min-height: 96px; padding: 13px 16px 17px;
+  border: 0; background: transparent; color: var(--green-deep);
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: background .15s ease;
+}
+.counter-tap:active { background: rgba(49, 92, 71, .09); }
+.counter-tap:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.counter-remaining {
+  display: block; font-size: clamp(34px, 9vw, 42px); font-weight: 800;
+  line-height: 1.08; letter-spacing: .07em; font-variant-numeric: tabular-nums;
+}
+.counter-tap.is-tap .counter-remaining { animation: counterPop .22s ease; }
+@keyframes counterPop {
+  0% { transform: scale(1); }
+  38% { transform: scale(.9); }
+  100% { transform: scale(1); }
+}
+.counter-total { color: var(--muted); font-size: 11.5px; font-weight: 600; line-height: 1.6; }
+.counter-fill { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: rgba(49, 92, 71, .10); }
+.counter-fill i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s ease; }
+.counter-reset-mini {
+  position: absolute; bottom: 7px; inset-inline-end: 8px; z-index: 2;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  font: 600 10.5px/1 var(--font-ui); padding: 5px 6px; opacity: .75;
+  -webkit-tap-highlight-color: transparent;
+}
+.counter-reset-mini:hover { opacity: 1; background: rgba(49, 92, 71, .08); }
+
+.counter-done {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; min-height: 96px; padding: 10px 16px 12px;
+}
+.counter-done .done-number { color: var(--muted); opacity: .5; font-size: clamp(28px, 7.5vw, 34px); }
+.done-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.done-badge {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--green); color: #fff; font-size: 14px; font-weight: 800; line-height: 1;
+}
+.done-text { color: var(--green); font-weight: 800; font-size: 15px; }
+.counter-reset {
+  border: 1px solid var(--line); border-radius: 20px; background: transparent;
+  color: var(--muted); font: 700 11px/1.6 var(--font-ui); padding: 4px 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.counter-reset:hover { border-color: var(--gold); color: var(--green); }
+.zikr-card.is-done .zikr-counter { background: #eef3ea; border-color: #dbe6d7; }
+.zikr-card.is-flash { box-shadow: 0 0 0 2px var(--gold), 0 8px 24px rgba(37, 65, 48, .10); }
+body.dark .zikr-counter { background: #294638; border-color: #3b5747; }
+body.dark .counter-tap { color: #e8e4d3; }
+body.dark .counter-tap:active { background: rgba(255, 255, 255, .06); }
+body.dark .counter-fill { background: rgba(255, 255, 255, .08); }
+body.dark .counter-reset-mini:hover { background: rgba(255, 255, 255, .07); }
+body.dark .zikr-card.is-done .zikr-counter { background: #26402f; border-color: #3f5d4a; }
+body.dark .done-badge { background: #4f8a68; color: #f2f8f3; }
+body.dark .done-text { color: #cfe6d4; }
+body.dark .counter-reset { color: #b3c0b2; }
+body.dark .counter-reset:hover { color: #e8e4d3; }
+
+/* ---- شريط المتابعة: صغير، قابل للإغلاق، ولا يغطي شيئًا ---- */
+.resume-bar {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 12px;
+  padding: 8px 10px 8px 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); box-shadow: 0 3px 12px rgba(37, 65, 48, .04);
+  color: var(--muted); font-size: 12px;
+}
+.resume-text { flex: 1; line-height: 1.65; }
+.resume-go {
+  border: 0; border-radius: 10px; background: var(--green); color: #fff;
+  padding: 6px 12px; font: 700 11.5px/1.6 var(--font-ui); white-space: nowrap;
+}
+.resume-close {
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  font-size: 13px; line-height: 1; padding: 5px 7px;
+}
+.resume-close:hover { background: rgba(49, 92, 71, .08); }
+body.dark .resume-bar { background: #1d3328; border-color: #345042; }
+body.dark .resume-go { background: #b49a5c; color: #1b3024; }
+
+/* ---- ملخص آخر الورد ---- */
+.ward-summary {
+  margin-top: 16px; padding: 20px 18px; border: 1px solid #e5e0ce; border-radius: 20px;
+  background: linear-gradient(110deg, #fffefa, #f4f3ea);
+  box-shadow: 0 5px 20px rgba(37, 65, 48, .04); text-align: center;
+}
+.ward-summary h2 { margin: 2px 0 14px; color: var(--green); font-size: 19px; }
+.summary-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+.summary-stat { padding: 10px 6px; border-radius: 14px; background: rgba(49, 92, 71, .07); }
+.summary-stat strong {
+  display: block; color: var(--green-deep); font-size: 20px; font-weight: 800;
+  line-height: 1.4; font-variant-numeric: tabular-nums;
+}
+.summary-stat small { display: block; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.ward-summary .primary-btn { width: 100%; padding: 11px; }
+.ward-summary .primary-btn:disabled { background: #dce5dc; color: #58705e; cursor: default; }
+.summary-note { margin: 9px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.8; min-height: 1.8em; }
+.ward-summary.is-confirmed { border-color: #cfe0cb; }
+body.dark .ward-summary { background: #1d3328; border-color: #45604c; }
+body.dark .ward-summary h2 { color: #e4d5a9; }
+body.dark .summary-stat { background: rgba(180, 154, 92, .13); }
+body.dark .summary-stat strong { color: #e8e4d3; }
+body.dark .ward-summary .primary-btn:disabled { background: #3a5545; color: #d5e2d4; }
+body.dark .ward-summary.is-confirmed { border-color: #4a6353; }
+@media (prefers-reduced-motion: reduce) {
+  .counter-tap.is-tap .counter-remaining { animation: none; }
+  .counter-fill i { transition: none; }
+}
