@@ -1,5 +1,5 @@
 /* وِرد - service worker: الصفحة والأصول تعمل بدون إنترنت */
-const CACHE_NAME = "werd-shell-v4";
+const CACHE_NAME = "werd-shell-v5";
 
 const SHELL = [
   "./",
@@ -24,7 +24,8 @@ const INDEX_URL = new URL("index.html", self.location.href).href;
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(SHELL);
+    // cache:"reload" يتجاوز كاش المتصفح نفسه حتى تصل النسخة الجديدة فورًا
+    await cache.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); }));
     await self.skipWaiting();
   })());
 });
@@ -34,6 +35,11 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
     await self.clients.claim();
+    // أي صفحة مفتوحة تُحدَّث مرة واحدة حتى تظهر النسخة الجديدة
+    const pages = await self.clients.matchAll({ type: "window" });
+    for (const page of pages) {
+      try { await page.navigate(page.url); } catch (err) {}
+    }
   })());
 });
 
@@ -48,7 +54,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const fresh = await fetch(request);
+        const fresh = await fetch(request, { cache: "no-store" });
         const cache = await caches.open(CACHE_NAME);
         cache.put(INDEX_URL, fresh.clone());
         return fresh;

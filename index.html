@@ -15,7 +15,7 @@
   <script>
     /* إصلاح الكاش: لو رقم النسخة اتغير، نمسح الكاش المتخزن ونحدّث الصفحة مرة واحدة */
     (function () {
-      var BUILD = "4";
+      var BUILD = "5";
       try {
         if (localStorage.getItem("werd-build") !== BUILD) {
           localStorage.setItem("werd-build", BUILD);
