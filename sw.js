@@ -1,5 +1,5 @@
 /* وِرد - service worker: الصفحة والأصول تعمل بدون إنترنت */
-const CACHE_NAME = "werd-shell-v3";
+const CACHE_NAME = "werd-shell-v4";
 
 const SHELL = [
   "./",

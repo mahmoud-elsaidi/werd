@@ -12,6 +12,28 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="وِرد">
+  <script>
+    /* إصلاح الكاش: لو رقم النسخة اتغير، نمسح الكاش المتخزن ونحدّث الصفحة مرة واحدة */
+    (function () {
+      var BUILD = "4";
+      try {
+        if (localStorage.getItem("werd-build") !== BUILD) {
+          localStorage.setItem("werd-build", BUILD);
+          if (window.caches && caches.keys) {
+            caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            }).then(function () {
+              if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+                navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); });
+              }
+              location.reload();
+            });
+            return;
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
