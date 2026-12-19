@@ -1,14 +1,50 @@
+/* ============================================================
+   وِرد | بيانات أذكار الصباح والمساء
+   النصوص والتخريج من كتاب «حصن المسلم من أذكار الكتاب والسنة»
+   للشيخ سعيد بن علي بن وهف القحطاني.
+   المصدر الذي فُحصت منه النصوص: حصن المسلم (hisnmuslim.com) API
+   https://www.hisnmuslim.com/api/ar/27.json  — والصفحة:
+   https://hisnmuslim.com/i/ar/27
+   والتخريج والحواشي من نسخة المكتبة الشاملة:
+   https://shamela.ws/book/31307/53
+   نصوص الأذكار منقولة كما وردت، وأعداد المرات كما في المصدر.
+   ============================================================ */
+
+const ADHKAR_ITEMS = [
+  {"id": 75, "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.", "count": 1, "source": "أخرجه الحاكم ١/٥٦٢، وصححه الألباني في صحيح الترغيب والترهيب ١/٢٧٣", "virtue": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح.", "periods": ["morning", "evening"]},
+  {"id": 76, "text": "بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ (ثلاثَ مرَّاتٍ).", "count": 3, "source": "أخرجه أبو داود ٤/٣٢٢ برقم ٥٠٨٢، والترمذي ٥/٥٦٧ برقم ٣٥٧٥", "virtue": "من قالها ثلاث مرات حين يصبح وحين يمسي كفته من كل شيء.", "periods": ["morning", "evening"]},
+  {"id": 77, "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ. [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]", "count": 1, "source": "أخرجه مسلم ٤/٢٠٨٨ برقم ٢٧٢٣", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 78, "text": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ. [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]", "count": 1, "source": "أخرجه الترمذي ٥/٤٦٦ برقم ٣٣٩١، وانظر صحيح الترمذي ٣/١٤٢", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 79, "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ.", "count": 1, "source": "أخرجه البخاري ٧/١٥٠ برقم ٦٣٠٦", "virtue": "من قالها موقناً بها حين يمسي فمات من ليلته دخل الجنة، وكذلك إذا أصبح.", "periods": ["morning", "evening"]},
+  {"id": 80, "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ (أربعَ مَرَّاتٍ). [ وإذا أمسى قال: اللَّهم إني أمسيت...]", "count": 4, "source": "أخرجه أبو داود ٤/٣١٧ برقم ٥٠٧١، والأدب المفرد ١٢٠١، وعمل اليوم والليلة ٩", "virtue": "من قالها حين يصبح أو يمسي أربع مرات أعتقه اللَّه من النار.", "periods": ["morning", "evening"]},
+  {"id": 81, "text": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ. [وإذا أمسى قال: اللَّهم ما أمسى بي...]", "count": 1, "source": "أخرجه أبو داود ٤/٣١٨ برقم ٥٠٧٥، والنسائي في عمل اليوم والليلة ٧، وابن حبان ٢٣٦١", "virtue": "من قالها حين يصبح فقد أدَّى شكر يومه، ومن قالها حين يمسي فقد أدَّى شكر ليلته.", "periods": ["morning", "evening"]},
+  {"id": 82, "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ (ثلاثَ مرَّاتٍ).", "count": 3, "source": "أخرجه أبو داود ٤/٣٢٤ برقم ٥٠٩٢، وأحمد ٥/٤٢، وعمل اليوم والليلة ٢٢", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 83, "text": "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ (سَبْعَ مَرّاتٍ).", "count": 7, "source": "أخرجه ابن السني ٧١ مرفوعاً، وأبو داود موقوفاً ٤/٣٢١ برقم ٥٠٨١", "virtue": "من قالها حين يصبح وحين يمسي سبع مرات كفاه اللَّه ما أهمّه من أمر الدنيا والآخرة.", "periods": ["morning", "evening"]},
+  {"id": 84, "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", "count": 1, "source": "أخرجه أبو داود برقم ٥٠٧٤، وابن ماجه برقم ٣٨٧١", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 85, "text": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.", "count": 1, "source": "أخرجه الترمذي برقم ٣٣٩٢، وأبو داود برقم ٥٠٦٧", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 86, "text": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (ثلاثَ مرَّاتٍ).", "count": 3, "source": "أخرجه أبو داود ٤/٣٢٣ برقم ٥٠٨٨، والترمذي ٥/٤٦٥ برقم ٣٣٨٨، وابن ماجه ٣٨٦٩", "virtue": "من قالها ثلاثاً إذا أصبح وثلاثاً إذا أمسى لم يضره شيء.", "periods": ["morning", "evening"]},
+  {"id": 87, "text": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً (ثلاثَ مرَّاتٍ).", "count": 3, "source": "أخرجه أحمد ٤/٣٣٧، وأبو داود ٤/٣١٨ برقم ١٥٣١، والترمذي ٥/٤٦٥ برقم ٣٣٨٩", "virtue": "من قالها ثلاثاً حين يصبح وثلاثاً حين يمسي كان حقاً على اللَّه أن يرضيه يوم القيامة.", "periods": ["morning", "evening"]},
+  {"id": 88, "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", "count": 1, "source": "أخرجه الحاكم ١/٥٤٥ وصححه ووافقه الذهبي، وانظر صحيح الترغيب ١/٢٧٣", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 89, "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ:فَتْحَهُ، وَنَصْرَهُ، وَنورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ. [وإذا أمسى قال: أمسينا وأمسى الملك للَّه ربّ العالمين اللَّهم إني أسألك خير هذه الليلة: فتحها، ونصرها، ونورها، وبركتها، وهداها، وأعوذ بك من شر ما فيها، وشر ما بعدها.]", "count": 1, "source": "أخرجه أبو داود ٤/٣٢٢ برقم ٥٠٨٤، وحسّن إسناده الأرناؤوط في زاد المعاد ٢/٣٧٣", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 90, "text": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ. [وإذا أمسى قال: أمسينا على فطرة الإسلام...]", "count": 1, "source": "أخرجه أحمد ٣/٤٠٦، وابن السني ٣٤، وانظر صحيح الجامع ٤/٢٠٩", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 91, "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (مائة مرَّةٍ).", "count": 100, "source": "أخرجه مسلم ٤/٢٠٧١ برقم ٢٦٩٢", "virtue": "من قالها مائة مرة حين يصبح وحين يمسي لم يأت أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.", "periods": ["morning", "evening"]},
+  {"id": 92, "text": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (عشرَ مرَّات) ، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).", "count": 10, "source": "أخرجه النسائي في عمل اليوم والليلة ٢٤، وانظر صحيح الترغيب ١/٢٧٢", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 93, "text": "لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (مائةَ مرَّةٍ إذا أصبحَ).", "count": 100, "source": "أخرجه البخاري ٤/٩٥ برقم ٣٢٩٣، ومسلم ٤/٢٠٧١ برقم ٢٦٩١", "virtue": "من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكُتب له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي.", "periods": ["morning"]},
+  {"id": 94, "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ (ثلاثَ مرَّاتٍ إذا أصبحَ).", "count": 3, "source": "أخرجه مسلم ٤/٢٠٩٠ برقم ٢٧٢٦", "virtue": "", "periods": ["morning"]},
+  {"id": 95, "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً (إذا أصبحَ).", "count": 1, "source": "أخرجه ابن السني ٥٤، وابن ماجه ٩٢٥، وحسّن إسناده الأرناؤوط في زاد المعاد ٢/٣٧٥", "virtue": "", "periods": ["morning"]},
+  {"id": 96, "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).", "count": 100, "source": "أخرجه البخاري مع الفتح ١١/١٠١ برقم ٦٣٠٧، ومسلم ٤/٢٠٧٥ برقم ٢٧٠٢", "virtue": "", "periods": ["morning", "evening"]},
+  {"id": 97, "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (ثلاثَ مرَّاتٍ إذا أمسى).", "count": 3, "source": "أخرجه أحمد ٢/٢٩٠، والنسائي في عمل اليوم والليلة ٥٩٠، وانظر صحيح الترمذي ٣/١٨٧", "virtue": "من قالها حين يمسي ثلاث مرات لم تضرّه حُمَة تلك الليلة.", "periods": ["evening"]},
+  {"id": 98, "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبَيِّنَا مُحَمَّدٍ (عشرَ مرَّاتٍ).", "count": 10, "source": "أخرجه الطبراني بإسنادين أحدهما جيد، انظر مجمع الزوائد ١٠/١٢٠", "virtue": "من صلّى عليَّ حين يصبح عشراً، وحين يمسي عشراً، أدركته شفاعتي يوم القيامة.", "periods": ["morning", "evening"]}
+];
+
 const adhkar = {
-  morning: [
-    { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 1, source: "صحيح مسلم، من أذكار الصباح والمساء" },
-    { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", count: 1, source: "سنن أبي داود والترمذي" },
-    { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100, source: "صحيح البخاري وصحيح مسلم" }
-  ],
-  evening: [
-    { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 1, source: "صحيح مسلم، من أذكار الصباح والمساء" },
-    { text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", count: 1, source: "سنن أبي داود والترمذي" },
-    { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100, source: "صحيح البخاري وصحيح مسلم" }
-  ]
+  morning: ADHKAR_ITEMS.filter(function (z) { return z.periods.indexOf("morning") !== -1; }),
+  evening: ADHKAR_ITEMS.filter(function (z) { return z.periods.indexOf("evening") !== -1; })
+};
+
+const TOTALS = {
+  morning: adhkar.morning.reduce(function (s, z) { return s + z.count; }, 0),
+  evening: adhkar.evening.reduce(function (s, z) { return s + z.count; }, 0)
 };
 
 function updateTodayLabel() {
@@ -25,12 +61,31 @@ function localDateKey(date) {
   return d.getFullYear() + "-" + month + "-" + day;
 }
 
+/* ---- ترحيل عدادات النسخة القديمة (٣ أذكار) إلى معرّفاتها في المجموعة الكاملة ---- */
+const LEGACY_IDS = { "0": 77, "1": 78, "2": 91 };
+
+function migrateCounts(saved) {
+  if (!saved || typeof saved !== "object") return saved;
+  ["morning", "evening"].forEach(function (p) {
+    Object.keys(LEGACY_IDS).forEach(function (oldIndex) {
+      const oldKey = p + "-" + oldIndex;
+      const newKey = p + "-" + LEGACY_IDS[oldIndex];
+      if (saved[oldKey] !== undefined && saved[newKey] === undefined) {
+        const item = ADHKAR_ITEMS.filter(function (z) { return z.id === LEGACY_IDS[oldIndex]; })[0];
+        saved[newKey] = Math.min(Number(saved[oldKey]) || 0, item ? item.count : 0);
+        delete saved[oldKey];
+      }
+    });
+  });
+  return saved;
+}
+
 /* ---- حفظ عداد كل ذكر ليومه ووقته ---- */
 function loadCounts() {
   try {
     const saved = JSON.parse(localStorage.getItem(COUNTS_KEY) || "null");
     if (!saved || saved.date !== dateKey || !saved.counts || typeof saved.counts !== "object") return {};
-    return saved.counts;
+    return migrateCounts(saved.counts);
   } catch (err) {
     return {};
   }
@@ -62,6 +117,14 @@ function showToast(message) {
   toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
 }
 
+let dateKey = localDateKey();
+let period = "morning";
+let counts = loadCounts();
+let tasbeeh = Number(localStorage.getItem("werd-tasbeeh") || 0);
+let phrase = "سبحان الله";
+let progress = loadProgress();
+const cardRefs = new Map();
+
 /* ---- إذا تغيّر اليوم والصفحة مفتوحة، يبدأ ورد جديد ---- */
 function checkRollover() {
   const today = localDateKey();
@@ -83,74 +146,139 @@ function scheduleMidnightCheck() {
   setTimeout(function () { checkRollover(); scheduleMidnightCheck(); }, wait);
 }
 
-let dateKey = localDateKey();
-let period = "morning";
-let counts = loadCounts();
-let tasbeeh = Number(localStorage.getItem("werd-tasbeeh") || 0);
-let phrase = "سبحان الله";
-let progress = loadProgress();
-updateTodayLabel();
-saveCounts();
-
 function saveProgress() {
   localStorage.setItem("werd-progress-" + dateKey, JSON.stringify(progress));
   document.getElementById("morningStatus").textContent = progress.morning ? "مكتمل ✓" : "لم يكتمل بعد";
   document.getElementById("eveningStatus").textContent = progress.evening ? "مكتمل ✓" : "لم يكتمل بعد";
 }
+
+/* ---- نص الذكر: ما بين [ ] ملاحظة من أصل الكتاب (صيغة المساء مثلًا) تُعرض بخط أصغر ---- */
+function appendZikrText(target, raw) {
+  const parts = String(raw).split(/(\[[^\]]*\])/g);
+  parts.forEach(function (part) {
+    if (!part) return;
+    if (part.charAt(0) === "[") {
+      const note = document.createElement("span");
+      note.className = "zikr-note";
+      note.textContent = part;
+      target.append(note);
+    } else {
+      target.append(document.createTextNode(part));
+    }
+  });
+}
+
+function countFor(zikr) {
+  return Math.min(counts[period + "-" + zikr.id] || 0, zikr.count);
+}
+
+function buildCard(zikr, index) {
+  const card = document.createElement("article");
+  card.className = "zikr-card";
+  card.id = "zikr-" + period + "-" + zikr.id;
+
+  const top = document.createElement("div");
+  top.className = "zikr-top";
+  const number = document.createElement("span");
+  number.className = "zikr-number";
+  number.textContent = "الذكر " + (index + 1);
+  const repeat = document.createElement("span");
+  repeat.className = "repeat";
+  repeat.textContent = zikr.count === 1 ? "مرة واحدة" : "عدد المرات: " + zikr.count;
+  top.append(number, repeat);
+
+  const text = document.createElement("p");
+  text.className = "zikr-text";
+  appendZikrText(text, zikr.text);
+
+  const source = document.createElement("p");
+  source.className = "zikr-source";
+  source.textContent = "المصدر: " + zikr.source;
+
+  card.append(top, text, source);
+
+  if (zikr.virtue) {
+    const virtue = document.createElement("p");
+    virtue.className = "zikr-virtue";
+    virtue.textContent = "فضله: " + zikr.virtue;
+    card.append(virtue);
+  }
+
+  const bottom = document.createElement("div");
+  bottom.className = "zikr-bottom";
+  const label = document.createElement("span");
+  label.className = "count-label";
+  const btn = document.createElement("button");
+  btn.className = "count-btn";
+  btn.type = "button";
+  btn.addEventListener("click", function () {
+    if (checkRollover()) return;
+    const key = period + "-" + zikr.id;
+    const current = counts[key] || 0;
+    if (current >= zikr.count) return;
+    counts[key] = current + 1;
+    saveCounts();
+    refreshCard(card, zikr);
+    updateCompletion();
+  });
+  bottom.append(label, btn);
+  card.append(bottom);
+
+  refreshCard(card, zikr);
+  return card;
+}
+
+function refreshCard(card, zikr) {
+  const current = countFor(zikr);
+  const label = card.querySelector(".count-label");
+  const btn = card.querySelector(".count-btn");
+  if (label) label.textContent = "تم " + current + " من " + zikr.count;
+  if (btn) {
+    const done = current >= zikr.count;
+    btn.textContent = done ? "اكتمل ✓" : "تسبيح +";
+    btn.disabled = done;
+  }
+  card.classList.toggle("is-done", current >= zikr.count);
+}
+
 function renderAzkar() {
   const list = document.getElementById("azkarList");
-  list.innerHTML = "";
-  adhkar[period].forEach((zikr, i) => {
-    const key = period + "-" + i;
-    const current = counts[key] || 0;
-    const card = document.createElement("article");
-    card.className = "zikr-card";
-    const top = document.createElement("div");
-    top.className = "zikr-top";
-    top.innerHTML = `<span class="zikr-number">الذكر ${i+1}</span><span class="repeat">عدد المرات: ${zikr.count}</span>`;
-    const text = document.createElement("p");
-    text.className = "zikr-text";
-    text.textContent = zikr.text;
-    const source = document.createElement("small");
-    source.className = "count-label";
-    source.textContent = "المصدر: " + zikr.source;
-    const bottom = document.createElement("div");
-    bottom.className = "zikr-bottom";
-    const label = document.createElement("span");
-    label.className = "count-label";
-    label.textContent = `تم ${current} من ${zikr.count}`;
-    const btn = document.createElement("button");
-    btn.className = "count-btn";
-    btn.textContent = current >= zikr.count ? "اكتمل ✓" : "تسبيح +";
-    btn.disabled = current >= zikr.count;
-    btn.addEventListener("click", () => {
-      checkRollover();
-      counts[key] = Math.min((counts[key] || 0) + 1, zikr.count);
-      saveCounts();
-      renderAzkar();
-    });
-    bottom.append(label, btn);
-    card.append(top, text, source, bottom);
-    list.append(card);
+  const items = adhkar[period];
+  const frag = document.createDocumentFragment();
+  cardRefs.clear();
+  items.forEach(function (zikr, i) {
+    const card = buildCard(zikr, i);
+    cardRefs.set(zikr.id, card);
+    frag.append(card);
   });
+  list.replaceChildren(frag);
   updateCompletion();
 }
+
 function updateCompletion() {
-  const total = adhkar[period].reduce((sum, z) => sum + z.count, 0);
-  const done = adhkar[period].reduce((sum, z, i) => sum + Math.min(counts[period+"-"+i] || 0, z.count), 0);
-  const percent = Math.round(done / total * 100);
+  const items = adhkar[period];
+  const total = TOTALS[period];
+  let done = 0;
+  items.forEach(function (z) { done += countFor(z); });
+  const percent = total ? Math.round(done / total * 100) : 0;
   document.getElementById("progressPercent").textContent = percent + "%";
-  document.getElementById("progressRing").style.background = `conic-gradient(var(--gold) ${percent*3.6}deg, #e8e5d9 0deg)`;
-  document.getElementById("completionText").textContent = percent === 100 ? "أحسنت، أتممت الأذكار المعروضة." : "أنجزت " + percent + "% من الورد المعروض.";
+  document.getElementById("progressRing").style.background = "conic-gradient(var(--gold) " + (percent * 3.6) + "deg, #e8e5d9 0deg)";
+  document.getElementById("completionText").textContent = percent === 100
+    ? "أحسنت، أتممت أذكار " + (period === "morning" ? "الصباح" : "المساء") + "."
+    : "أنجزت " + percent + "% من أذكار " + (period === "morning" ? "الصباح" : "المساء") + " (" + done + " من " + total + ").";
 }
-document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
-  checkRollover();
-  period = tab.dataset.period;
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
-  renderAzkar();
-}));
-document.getElementById("completeBtn").addEventListener("click", () => {
-  const complete = adhkar[period].every((z,i) => (counts[period+"-"+i] || 0) >= z.count);
+
+document.querySelectorAll(".tab").forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    checkRollover();
+    period = tab.dataset.period;
+    document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("active", t === tab); });
+    renderAzkar();
+  });
+});
+
+document.getElementById("completeBtn").addEventListener("click", function () {
+  const complete = adhkar[period].every(function (z) { return (counts[period + "-" + z.id] || 0) >= z.count; });
   if (!complete) {
     showToast("لسه فيه أذكار لم تكتمل. خذ وقتك وأكملها براحتك.");
     return;
@@ -159,22 +287,25 @@ document.getElementById("completeBtn").addEventListener("click", () => {
   saveProgress();
   showToast("تقبّل الله منك 🌿");
 });
-document.getElementById("tasbeehButton").addEventListener("click", () => {
+
+document.getElementById("tasbeehButton").addEventListener("click", function () {
   tasbeeh++;
   document.getElementById("tasbeehCount").textContent = tasbeeh;
   localStorage.setItem("werd-tasbeeh", tasbeeh);
 });
-document.getElementById("resetTasbeeh").addEventListener("click", () => {
+document.getElementById("resetTasbeeh").addEventListener("click", function () {
   tasbeeh = 0;
   document.getElementById("tasbeehCount").textContent = tasbeeh;
   localStorage.setItem("werd-tasbeeh", tasbeeh);
 });
-document.querySelectorAll(".phrase-chip").forEach(chip => chip.addEventListener("click", () => {
-  phrase = chip.dataset.phrase;
-  document.getElementById("tasbeehPhrase").textContent = phrase;
-  document.querySelectorAll(".phrase-chip").forEach(c => c.classList.toggle("selected", c === chip));
-}));
-document.getElementById("themeToggle").addEventListener("click", () => {
+document.querySelectorAll(".phrase-chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    phrase = chip.dataset.phrase;
+    document.getElementById("tasbeehPhrase").textContent = phrase;
+    document.querySelectorAll(".phrase-chip").forEach(function (c) { c.classList.toggle("selected", c === chip); });
+  });
+});
+document.getElementById("themeToggle").addEventListener("click", function () {
   document.body.classList.toggle("dark");
   const isDark = document.body.classList.contains("dark");
   document.getElementById("themeToggle").textContent = isDark ? "☀" : "☾";
@@ -184,14 +315,17 @@ if (localStorage.getItem("werd-theme") === "dark") {
   document.body.classList.add("dark");
   document.getElementById("themeToggle").textContent = "☀";
 }
+
 document.getElementById("tasbeehCount").textContent = tasbeeh;
+updateTodayLabel();
 saveProgress();
 renderAzkar();
+saveCounts();
 scheduleMidnightCheck();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) checkRollover(); });
-window.addEventListener("focus", () => { checkRollover(); });
+document.addEventListener("visibilitychange", function () { if (!document.hidden) checkRollover(); });
+window.addEventListener("focus", function () { checkRollover(); });
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
   });
 }
