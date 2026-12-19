@@ -167,6 +167,11 @@ body.dark .toast { background:#e8e4d3; color:#1b3024; }
   display: block; margin-top: 8px; color: #9b8547; font-family: var(--font-ui);
   font-size: 13px; font-weight: 600; line-height: 1.95;
 }
+.zikr-title {
+  margin: 0 0 10px; color: var(--green); font-family: var(--font-ui);
+  font-size: 14px; font-weight: 800; line-height: 1.8; text-align: center;
+}
+body.dark .zikr-title { color: #e4d5a9; }
 .zikr-source {
   margin: 0; padding-top: 11px; border-top: 1px dashed var(--line);
   color: var(--muted); font-size: 11.5px; line-height: 1.95; text-align: center;
